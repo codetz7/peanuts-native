@@ -42,6 +42,12 @@ jobs:
             -C "$RUNNER_TEMP/pack-stage"
           echo "NX_PACK_STAGE=$RUNNER_TEMP/pack-stage" >> "$GITHUB_ENV"
 
+      - name: Build Oodle native library
+        run: |
+          CXX="$ANDROID_HOME/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android33-clang++"
+          sh dm/third_party/ooz/build.sh "$NX_PACK_STAGE/lib/libunoodle.so" "$CXX" -static-libstdc++
+          readelf -d "$NX_PACK_STAGE/lib/libunoodle.so"
+
       - name: Validate translator
         run: |
           python dm/gfx/tools/xlate_tree.py \
