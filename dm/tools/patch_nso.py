@@ -203,7 +203,19 @@ KEY_INDEX = {k: i for i, k in enumerate(('K18', 'KTLS', 'KTLR', 'KGATE'))}
 # ---- Unreal console variables in main (dm/tools/ue_cvar.py finds them by their registered names, without a build ID) ----
 # The fixups table names each one's TAutoConsoleVariable (UE_CVAR:<name>); the host writes those the profile decides on (hle_fpslock.c, hle_uecvar.c)
 import ue_cvar
-UE_CVARS, ue_cvar_why = ue_cvar.find_all(bytes(IMG), TEXT_END, RO_OFF, DATA_OFF) if NAME == 'main' else ({}, [])
+# PEANUTS(upstream-candidate) begin: profile opt-in
+ue_shared_base = False
+if NAME == 'main' and os.environ.get('DM_GAME'):
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../games'))
+    import game
+    profile_dir = game.find_dir(os.environ['DM_GAME'])
+    if (profile_dir / 'game.tsv').is_file():
+        setting = game.Game(profile_dir).get('ue_cvar_shared_base', 'off')
+        if setting not in ('on', 'off'):
+            sys.exit('[RED] ue_cvar_shared_base must be on or off')
+        ue_shared_base = setting == 'on'
+UE_CVARS, ue_cvar_why = ue_cvar.find_all(bytes(IMG), TEXT_END, RO_OFF, DATA_OFF, shared_base=ue_shared_base) if NAME == 'main' else ({}, [])
+# PEANUTS(upstream-candidate) end
 if UE_CVARS: print(f'{NAME}: Unreal console variables (ue_cvar.py): ' + ', '.join(f'{n} at {o:#x}' for n, o in UE_CVARS.items()))
 for w in ue_cvar_why:
     if w.startswith('[RED] '): print(f'[RED] {NAME}: Unreal console variable {w[6:]}: the host cannot write it')

@@ -4307,3 +4307,16 @@ the twins, the uncompressed images and the device extension, is behind `DM_VK_UB
 | `docs/env_switches.tsv`, `docs/advanced_settings.tsv` | 1, 1 | the `DM_VK_UBWC_RAWVIEW` row | `[PEANUTS]` / Peanuts' row |
 
 Upstream candidate: no (Peanuts' Vulkan replay).
+## Shared-base Unreal CVar detection
+
+| File | Hunks | Change | Marker |
+|---|---|---|---|
+| `dm/tools/ue_cvar.py`, `dm/tools/tests/test_ue_cvar.py` | - | Experimental shared-base CVar detection; existing registrations take precedence; regression coverage | `PEANUTS(upstream-candidate)` |
+
+| `dm/tools/patch_nso.py` | 1 | Profile-controlled shared-base detection, default off | `PEANUTS(upstream-candidate)` |
+| `docs/reference/rewriter.md` | 1 | Shared-base detector and profile opt-in | `PEANUTS(upstream-candidate)` |
+
+The fallback is disabled unless the selected profile explicitly
+sets `ue_cvar_shared_base on`.
+
+Rewrite census and rewriter_equiv validation pending maintainer review.

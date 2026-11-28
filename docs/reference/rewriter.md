@@ -412,3 +412,18 @@ To enroll a cut for any game's own module:
 ## Checking a rewriter change
 
 Rewrite every extracted module of every title with the old and the new `patch_nso.py` and compare all outputs; only `build_src.sha256` (the rewriter's own hash) may differ for titles the change is not meant for.
+
+
+<!-- PEANUTS(upstream-candidate) begin -->
+### Shared-base Unreal console variables
+
+Older Unreal builds may register inline console variables
+through a shared global base held in a callee-saved register.
+The optional detector recognizes two adjacent pointer stores
+following indirect calls and resolves the shared base.
+
+Profiles explicitly enable this fallback with
+`ue_cvar_shared_base on` in `game.tsv`. The default is `off`.
+Existing registrations take precedence, and ambiguous
+fallback results are rejected with a red diagnostic.
+<!-- PEANUTS(upstream-candidate) end -->
