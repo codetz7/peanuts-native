@@ -42,6 +42,33 @@ jobs:
             -C "$RUNNER_TEMP/pack-stage"
           echo "NX_PACK_STAGE=$RUNNER_TEMP/pack-stage" >> "$GITHUB_ENV"
 
+      - name: Build new native stage libraries
+        run: |
+          set -euo pipefail
+
+          BIN="$ANDROID_HOME/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          LIB="$NX_PACK_STAGE/lib"
+
+          sh dm/gfx/tools/vk_android_spv_native/build.sh \
+            "$LIB/libdmsh_spvn.so" \
+            "$BIN/clang" --target=aarch64-linux-android33
+
+          sh dm/tools/rwspin_native/build.sh \
+            "$LIB/libdmsh_rwspin.so" \
+            "$BIN/clang" --target=aarch64-linux-android33
+
+          sh dm/third_party/ooz/build.sh \
+            "$LIB/libunoodle.so" \
+            "$BIN/clang++" --target=aarch64-linux-android33
+
+          for NAME in libdmsh_spvn.so libdmsh_rwspin.so libunoodle.so; do
+            test -s "$LIB/$NAME"
+            "$BIN/llvm-strip" --strip-debug "$LIB/$NAME"
+            "$BIN/llvm-readelf" -h "$LIB/$NAME" | grep Machine
+          done
+
+          ls -lh "$LIB"
+
       - name: Validate translator
         run: |
           python dm/gfx/tools/xlate_tree.py \
