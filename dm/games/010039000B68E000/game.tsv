@@ -37,5 +37,8 @@ shader_note	MY HERO ONE'S JUSTICE shaders
 
 # ---- Frame rate (experimental) ----
 # Native 60 fps; optional 30 fps presentation cap.
-fps_limit_present	1
+
+# ---- Engine frame rate ----
+fps_target	60
 fps_modes	30,60
+ue_fps_cvar	t.MaxFPS
