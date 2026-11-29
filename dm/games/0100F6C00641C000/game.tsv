@@ -33,3 +33,4 @@ sys_resource	0x0
 # ---- Shader split ----
 shader_groups	/File/=file /Linkdata/=linkdata
 shader_note	A.O.T. 2: Final Battle shaders (provisional profile)
+mem_used	0x4800000
