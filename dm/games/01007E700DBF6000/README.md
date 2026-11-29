@@ -1,22 +1,28 @@
 # MY HERO ONE'S JUSTICE 2
 
-<!-- PEANUTS -->
+<!-- PEANUTS: Android-tested game profile -->
+
+## Status
+
+Playable at 30 FPS with normal game speed on Turnip.
+DLC mounts and characters appear after the ReadFile fix.
+Quantitative frame-time and game-speed measurements are pending.
+
+## Tested on
+
+- POCO Pad X1
+- Snapdragon 7+ Gen 3
+- 8 GB RAM, Android 16
+- TurnipZ 0.3.0
+- Qualcomm system Vulkan: crash in libllvm-qgl.so.
+
+## Builds
 
 - Title ID: `01007E700DBF6000`
 - Update: `v983040`
-- Engine: Unreal Engine 4
-- SDK: 6.4.0
+- Unreal Engine 4, SDK 6.4.0
 - Modules: main, subsdk0, sdk
-
-## Android validation
-
-- Device: POCO Pad X1
-- SoC: Snapdragon 7+ Gen 3
-- RAM: 8 GB
-- OS: Android 16
-- Driver: TurnipZ 0.3.0
-- Gameplay: playable at 30 FPS with normal game speed.
-- DLC: content mounts and characters appear after the ReadFile fix.
+- Main build ID: `29e1cd0fbb24697e379da855ca5c367b`
 
 ## Shaders
 
@@ -26,25 +32,27 @@ Prepared directly on Android using native Termux.
 - Targeted split: 115.540 seconds.
 - Scan jobs: 1442 full, 64 targeted.
 - Targeted tables matched the profile byte for byte.
-- Total shaders: 9686.
-- Compute: 463.
-- Geometry: 17.
-- Pixel: 8040.
-- Vertex: 1166.
+- Total: 9686 shaders.
+- Compute: 463; geometry: 17; pixel: 8040; vertex: 1166.
 - SPIR-V validation: 17870 modules.
+
+## Memory
+
+The profile uses the Unreal allocator rewrite and a 64 GiB
+alias address region. This is virtual address space,
+not physical RAM usage.
 
 ## Dependencies
 
 - #1025: Unreal Engine legacy PAK v7 support.
 - #1026: ReadFile overload with ReadOption.
-- #1027: Build-specific offset jump table fallback.
+- #1027: Registered offset jump table fallback.
 
-## Known issues and limitations
+## Open
 
-- Qualcomm system Vulkan driver crashes in libllvm-qgl.so.
-- Display version has not been recovered from control data.
-- Sustained 60 FPS has not been validated.
-- Not every DLC character has been tested individually.
-- Gameplay validation used the original experimental jump-table fallback.
-
-Pipeline keys collected with TurnipZ 0.3.0 are provided separately.
+- Display version needs verification.
+- Runtime validation after the jump-table refactor.
+- Fresh-cache gameplay logs and pipeline keys.
+- Sustained 60 FPS and quantitative frame-time measurements.
+- Individual testing of all DLC characters.
+- Qualcomm system Vulkan driver crash.

@@ -1,3 +1,5 @@
+# PEANUTS begin: MY HERO ONE'S JUSTICE 2 Android support
+# PEANUTS: MHA2 build-specific jump tables.
 """MY HERO ONE'S JUSTICE 2 build-specific jump tables."""
 
 JUMP_TABLES = {
@@ -22,3 +24,4 @@ BINDING = [{
     'purpose': 'runtime',
     'why': 'Automatic jump-table recognition does not resolve this dispatch.',
 }]
+# PEANUTS end

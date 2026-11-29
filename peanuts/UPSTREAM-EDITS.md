@@ -3751,3 +3751,22 @@ Two profiles of the game that the OpenGL UI and no-colour draw sections above we
 | `dm/games/01005A20190A6000/shader_map.tsv`, `shader_facts.tsv`, `shader_pairs.tsv`, `shader_files.tsv`, and the same four in `dm/games/0100D2D0190A4000/` | new | the generated tables (the US ones copies of the EU ones) | allow-listed in `peanuts/upstream-unmarked.txt` |
 | `dm/games/README.md` | 2 | the two table rows | `<!-- PEANUTS: ... -->` in the row's last cell |
 | `docs/reference/rendering.md` | 3 | the Found on lines of the BGR5A1, no-colour draw and OpenGL UI entries link the EU profile | `<!-- PEANUTS -->` at the line's end |
+
+
+## MY HERO ONE'S JUSTICE 2 (#1028)
+
+| File | Hunks | Change | Marker |
+|---|---|---|---|
+| `dm/games/01007E700DBF6000/game.tsv` | new | Android game profile | `PEANUTS` |
+| `dm/games/01007E700DBF6000/README.md` | new | Android game profile | `PEANUTS` |
+| `dm/games/01007E700DBF6000/patches.py` | new | Android game profile | `PEANUTS` |
+| `dm/games/01007E700DBF6000/bf_want.tsv` | new | Generated table | allow-listed in `peanuts/upstream-unmarked.txt` |
+| `dm/games/01007E700DBF6000/pso_manifest.tsv` | new | Generated table | allow-listed in `peanuts/upstream-unmarked.txt` |
+| `dm/games/01007E700DBF6000/pso_pairs.tsv` | new | Generated table | allow-listed in `peanuts/upstream-unmarked.txt` |
+| `dm/games/01007E700DBF6000/shader_facts.tsv` | new | Generated table | allow-listed in `peanuts/upstream-unmarked.txt` |
+| `dm/games/01007E700DBF6000/shader_files.tsv` | new | Generated table | allow-listed in `peanuts/upstream-unmarked.txt` |
+| `dm/games/01007E700DBF6000/shader_map.tsv` | new | Generated table | allow-listed in `peanuts/upstream-unmarked.txt` |
+| `dm/games/01007E700DBF6000/shader_map.tsv.conflicts.tsv` | new | Generated table | allow-listed in `peanuts/upstream-unmarked.txt` |
+| `dm/games/01007E700DBF6000/shader_pairs.tsv` | new | Generated table | allow-listed in `peanuts/upstream-unmarked.txt` |
+
+Depends on #1025, #1026 and #1027.
