@@ -26,6 +26,8 @@ variable detection for t.MaxFPS (PR #1009).
 | --- | ---: | ---: |
 | Runtime duration | 3m 53s | 3m 26s |
 | Median sampled FPS | 30.0 | 53.15 |
+| Measured game speed | 96% | 91% |
+| Samples below 90% game speed | Not reported | 12/39 |
 | Interval median frame time | 33.05-33.82 ms | 16.52-18.63 ms |
 | Slowest recorded frame | 2003.31 ms | 2069.45 ms |
 | Recorded frames | 6,421 | 10,503 |
@@ -33,6 +35,8 @@ variable detection for t.MaxFPS (PR #1009).
 
 Runtime logs and pipeline keys were collected for both modes.
 The 30 fps mode was more stable on the tested device.
+The 30 fps mode is the recommended default.
+The optional 60 fps mode does not consistently maintain full game speed on the tested device.
 Sustained 60 fps is not claimed.
 
 ### Targeted shader split
@@ -59,8 +63,6 @@ No speed improvement was observed in this measurement.
 
 ## Open
 
-- Independent quantitative game-speed measurement for both
-  frame-rate modes remains pending.
 - Runtime validation with the final implementation of PR #1009
   remains pending.
 - Qualcomm system Vulkan driver was previously playable but

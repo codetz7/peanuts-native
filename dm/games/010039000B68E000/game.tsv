@@ -37,6 +37,6 @@ shader_groups	ShaderArchive-Global-=global ShaderArchive-=game
 shader_note	MY HERO ONE'S JUSTICE shaders
 
 # ---- Engine frame rate ----
-fps_target	60
+fps_target	30
 fps_modes	30,60
 ue_fps_cvar	t.MaxFPS
