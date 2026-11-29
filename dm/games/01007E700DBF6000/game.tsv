@@ -12,7 +12,7 @@ ipa	MyHeroOnesJustice2.ipa
 app_category	public.app-category.games
 
 # ---- Versions ----
-build	v983040	?	main=29e1cd0fbb24697e379da855ca5c367b	subsdk0=31ed558beb51f9e273a569dab4f7db82	sdk=e29be8ad6778527aa248310d0c71a8a5
+build	v983040	1.1.5	main=29e1cd0fbb24697e379da855ca5c367b	subsdk0=31ed558beb51f9e273a569dab4f7db82	sdk=e29be8ad6778527aa248310d0c71a8a5
 package	v983040
 shader_versions	v983040
 
