@@ -1,32 +1,41 @@
 <!-- PEANUTS: Android game support. -->
 # MY HERO ONE'S JUSTICE
 
-- Title ID: `010039000B68E000`
-- Tested version: 1.0.3 (v196608).
-- Engine: Unreal Engine 4.
-- Main build ID: `e6c20e29986a8b4d0c60b6c711986652`.
+## Status
 
-## Android validation
+Playable on Android with TurnipZ 0.3.0.
+Native 60 fps and experimental engine-controlled 30 fps
+have been tested.
 
-Tested on POCO Pad X1, Snapdragon 7+ Gen 3,
-8 GB RAM, Android 16.
+The 30 fps mode depends on shared-base Unreal console
+variable detection for t.MaxFPS (PR #1009).
 
-- Qualcomm system driver: previously playable, but crashes in the latest test.
-- Turnip: playable, with character rendering and battle effects working.
-- Native 60 FPS and experimental engine-controlled 30 FPS tested.
 - 7,846 shaders translated successfully.
 - 14,814 SPIR-V modules validated.
 
-The experimental 30 FPS mode requires shared-base Unreal
-console variable detection for t.MaxFPS.
+## Tested on
 
-## Limitations
+- POCO Pad X1.
+- Snapdragon 7+ Gen 3, 8 GB RAM.
+- Android 16.
+- TurnipZ 0.3.0.
 
-Occasional frame-rate drops remain.
-Full story completion, DLC, iOS and dual-screen companions
-have not been tested.
+### Runtime validation
 
-## Targeted shader split
+| Metric | 30 fps mode | 60 fps mode |
+| --- | ---: | ---: |
+| Runtime duration | 3m 53s | 3m 26s |
+| Median sampled FPS | 30.0 | 53.15 |
+| Interval median frame time | 33.05-33.82 ms | 16.52-18.63 ms |
+| Slowest recorded frame | 2003.31 ms | 2069.45 ms |
+| Recorded frames | 6,421 | 10,503 |
+| Pipeline keys | 242 | 254 |
+
+Runtime logs and pipeline keys were collected for both modes.
+The 30 fps mode was more stable on the tested device.
+Sustained 60 fps is not claimed.
+
+### Targeted shader split
 
 Tested on POCO Pad X1 using native Termux, with two workers.
 
@@ -39,3 +48,23 @@ Only 2 of 23 RomFS files contain the profile's shaders.
 All four shader tables match byte for byte.
 The targeted split completed without fallback.
 No speed improvement was observed in this measurement.
+
+## Builds
+
+- Title ID: `010039000B68E000`.
+- Switch update: 1.0.3 (v196608).
+- Engine: Unreal Engine 4.
+- Main build ID: `e6c20e29986a8b4d0c60b6c711986652`.
+- Android experimental validation build: `b778b921ec31`.
+
+## Open
+
+- Independent quantitative game-speed measurement for both
+  frame-rate modes remains pending.
+- Runtime validation with the final implementation of PR #1009
+  remains pending.
+- Qualcomm system Vulkan driver was previously playable but
+  crashed in the latest test.
+- Occasional frame-rate drops remain.
+- Full story completion, DLC, iOS and dual-screen companions
+  have not been tested.

@@ -3751,3 +3751,14 @@ Two profiles of the game that the OpenGL UI and no-colour draw sections above we
 | `dm/games/01005A20190A6000/shader_map.tsv`, `shader_facts.tsv`, `shader_pairs.tsv`, `shader_files.tsv`, and the same four in `dm/games/0100D2D0190A4000/` | new | the generated tables (the US ones copies of the EU ones) | allow-listed in `peanuts/upstream-unmarked.txt` |
 | `dm/games/README.md` | 2 | the two table rows | `<!-- PEANUTS: ... -->` in the row's last cell |
 | `docs/reference/rendering.md` | 3 | the Found on lines of the BGR5A1, no-colour draw and OpenGL UI entries link the EU profile | `<!-- PEANUTS -->` at the line's end |
+
+## MY HERO ONE'S JUSTICE Android profile (2026-11-29, #1010)
+
+Android support for update 1.0.3 (`v196608`), tested on POCO Pad X1 with TurnipZ 0.3.0. The experimental 30 fps mode depends on the shared-base Unreal CVar detection in #1009. The profile is not on the release list.
+
+| File | Hunks | Change | Marker |
+|---|---|---|---|
+| `dm/games/010039000B68E000/game.tsv`, `README.md` | new | Game profile and Android validation notes | `PEANUTS` in the first lines |
+| `dm/games/010039000B68E000/bf_want.tsv`, `pso_manifest.tsv`, `pso_pairs.tsv`, `shader_facts.tsv`, `shader_files.tsv`, `shader_map.tsv`, `shader_map.tsv.conflicts.tsv`, `shader_pairs.tsv` | new | Generated shader tables | allow-listed in `peanuts/upstream-unmarked.txt` |
+
+Runtime logs and pipeline keys were collected for both frame-rate modes. Independent game-speed measurement and runtime validation with the final implementation of #1009 remain pending.
