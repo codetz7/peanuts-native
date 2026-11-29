@@ -118,7 +118,7 @@ else:
 #   sdk_patches.py's MATCH_CUTS are SDK-wide: every game's module of that name whose build has no CUTS, whatever the profile (a build that must keep Nintendo's code registers an
 #     empty CUTS list). They are fixes of Nintendo's code that hold for any game on a platform with a small address space; a build without a reviewed implementation of one keeps
 #     the original code, logged but not red (games without virtual address memory never reach it)
-#   JUMP_TABLES = {build ID: {dispatch offset: (table offset, targets)}}: verified fallback for unresolved jump tables.
+#   JUMP_TABLES = {build ID: {dispatch offset: (table offset, targets)}}: verified fallback for unresolved jump tables.  # PEANUTS(upstream-candidate)
 #   CAPABILITIES = {build ID: (name,...)}: verified main-build features exposed by fixups metadata to the launcher
 #   VARIANT_CUTS = {variant: {build ID: [cuts as in CUTS]}}: an optional variant of the game (a native 4:3 mod: variant '43'), added to the build's CUTS only when
 #     DM_PATCH_VARIANT names it. pack_android.py rewrites each module of a game.tsv `variant` row a second time with it into <pack>/<variant>/; the host loads
@@ -132,7 +132,7 @@ patch_paths = {}
 for path in PATCH_FILES: patch_paths.setdefault(os.path.realpath(path), path)   # repeated roots and symlinks name the same file, not competing build claims
 PATCH_FILES = list(patch_paths.values())
 def load_patches():
-    tables, where = {'CUTS': {}, 'OBS': {}, 'FRAME_STEP': {}, 'MATCH_CUTS': {}, 'SDK_MATCH_CUTS': {}, 'CAPABILITIES': {}, 'JUMP_TABLES': {}, 'VARIANT_CUTS': {}}, {}
+    tables, where = {'CUTS': {}, 'OBS': {}, 'FRAME_STEP': {}, 'MATCH_CUTS': {}, 'SDK_MATCH_CUTS': {}, 'CAPABILITIES': {}, 'JUMP_TABLES': {}, 'VARIANT_CUTS': {}}, {}  # PEANUTS(upstream-candidate): registered jump tables
     for n, path in enumerate(PATCH_FILES):
         spec = importlib.util.spec_from_file_location(f'patches_{n}', path); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
         for kind, table in tables.items():
@@ -1550,6 +1550,7 @@ class Tracked(dict):
 # PEANUTS(upstream-candidate): actual unwind extents for the scheduled resolver.
 scheduled_bounds = None
 
+# PEANUTS(upstream-candidate) begin: verified jump-table fallback
 def registered_jump_table(tables, address, image, ro, fa, fb):
     """Resolve registered signed table-relative offsets."""
     entry = tables.get(address)
@@ -1566,6 +1567,8 @@ def registered_jump_table(tables, address, image, ro, fa, fb):
         return None
     return actual
 
+
+# PEANUTS end
 
 def analyse_fn(fa, fb):
     """One function's windows (addresses), retry blocks ([(addresses, fall-through)] pairs), retry block interiors, tail call br, jump tables [(br, entry)] in order, and
@@ -1613,10 +1616,12 @@ def analyse_fn(fa, fb):
                     bounds = (fn_start, fn_end) if fn_end is not None else None
                     if scheduled := jump_scheduled_offsets(insl, j, IMG, MOD.segments[1], bounds):
                         tgt, scheduled_dispatches[ins.address] = scheduled
+                # PEANUTS(upstream-candidate) begin: registered fallback
                 if not tgt:
                     tgt = registered_jump_table(
                         PATCHES['JUMP_TABLES'].get(BUILD_ID, {}),
                         ins.address, IMG, MOD.segments[1], fa, fb)
+                # PEANUTS end
                 assert tgt, f'jump table {ins.address:x}'
                 tabjumps[ins.address] = tgt; continue
             jumps[ins.address] = (base, width)

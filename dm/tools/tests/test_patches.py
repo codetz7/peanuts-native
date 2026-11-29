@@ -45,7 +45,7 @@ def builds_of(g):   # {build ID: module name} of a profile's build rows and nro_
 
 class Registry(unittest.TestCase):
     def test_no_build_claimed_twice(self):
-        for kind in ('CUTS', 'OBS', 'FRAME_STEP', 'CAPABILITIES', 'JUMP_TABLES'):
+        for kind in ('CUTS', 'OBS', 'FRAME_STEP', 'CAPABILITIES', 'JUMP_TABLES'):  # PEANUTS(upstream-candidate): registered table validation
             seen = {}
             for p, m in MODS.items():
                 for bid in getattr(m, kind, {}):
@@ -66,7 +66,7 @@ class Registry(unittest.TestCase):
                 self.assertRegex(bid, r'^[0-9a-f]{32}$')
                 self.assertEqual(len(names), len(set(names)))
                 for name in names: self.assertRegex(name, r'^[A-Z][A-Z0-9_]*$')
-            self.assertFalse({k for k in vars(m) if k.isupper() and not k.startswith('_') and k not in ('CUTS', 'OBS', 'FRAME_STEP', 'CAPABILITIES', 'MATCH_CUTS', 'BINDING', 'VARIANT_CUTS', 'JUMP_TABLES')} - set(dir(__import__('nso_asm'))),
+            self.assertFalse({k for k in vars(m) if k.isupper() and not k.startswith('_') and k not in ('CUTS', 'OBS', 'FRAME_STEP', 'CAPABILITIES', 'MATCH_CUTS', 'BINDING', 'VARIANT_CUTS', 'JUMP_TABLES')} - set(dir(__import__('nso_asm'))),  # PEANUTS(upstream-candidate): registered table validation
                              f'{p}: a table patch_nso.py does not read')
             # every patch file states each patch's binding (docs_patches.py "Binding"), and no goal is tighter than the binding now
             self.assertTrue(getattr(m, 'BINDING', None), f'{p}: no BINDING (docs/agents/game-patches.md, "Binding")')
@@ -111,7 +111,7 @@ class Registry(unittest.TestCase):
         for p, m in MODS.items():
             if p.name != 'patches.py' or not (p.parent / 'game.tsv').is_file(): continue
             own = builds_of(p.parent.name)
-            for kind in ('CUTS', 'OBS', 'FRAME_STEP', 'CAPABILITIES', 'JUMP_TABLES'):
+            for kind in ('CUTS', 'OBS', 'FRAME_STEP', 'CAPABILITIES', 'JUMP_TABLES'):  # PEANUTS(upstream-candidate): registered table validation
                 for bid in getattr(m, kind, {}):
                     self.assertIn(bid, own, f'{p}: {kind} of {bid}, which is no build of profile {p.parent.name}')
                     self.assertNotEqual(own[bid], 'sdk', f'{p}: {bid} is an sdk build; its patches go in dm/tools/sdk_patches.py')

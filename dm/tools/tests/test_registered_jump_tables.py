@@ -1,3 +1,4 @@
+# PEANUTS(upstream-candidate): registered jump-table regression tests
 """Registered jump-table fallback without game files."""
 import ast
 import struct
