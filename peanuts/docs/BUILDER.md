@@ -72,8 +72,8 @@ For Vulkan shader translation, provide compatible Android
 ARM64 native libraries:
 
 ```sh
-export XLATE=/path/to/libdmsh_xlate.so
-export SPIRV_VAL=/path/to/libSPIRV-Tools-shared.so
+export XLATE="$HOME/lib/libdmsh_xlate.so"
+export SPIRV_VAL="$HOME/lib/libSPIRV-Tools-shared.so"
 
 python dm/gfx/tools/xlate_tree.py --check-lib "$XLATE"
 ```
@@ -90,21 +90,12 @@ python peanuts/scripts/peanuts_build.py /path/to/game --keys ~/.switch/prod.keys
 Keep the repository in Termux's private home directory.
 Game files may be stored on Android shared storage.
 
-Bayonetta 3 v1.2.0 (131072) was prepared on a POCO Pad X1
-(Snapdragon 7+ Gen 3, 8 GB RAM, Android 16).
+Keep both the translator and validator libraries in Termux's
+private storage (for example, under `$HOME/lib`), not `/sdcard`.
 
-- 6,424 matching shader keys.
-- 7,158 valid SPIR-V modules.
-- No shader translation failures.
-- Two chapters completed in 30 FPS mode without crashes.
-
-The original test used manual workarounds that this patch
-aims to integrate into the builder.
-
-The APK was compiled through GitHub Actions, not locally.
-
-Other games and Unreal-specific Python extensions have not
-yet been verified in native Termux.
+Use a game from the supported release list.
+Unreal-specific Python extensions have not yet been verified
+in native Termux.
 
 ## Examples
 

@@ -5,6 +5,8 @@ device paths push-pack.py refuses, and the scripts' syntax (Python 3.9's; nup-ex
 import contextlib, importlib.util, io, os, sys, tempfile, tokenize, unittest
 from collections import namedtuple
 from pathlib import Path
+from unittest.mock import patch
+import errno
 
 REPO = Path(__file__).resolve().parents[2]
 SCRIPTS = REPO / 'peanuts' / 'scripts'
@@ -207,6 +209,57 @@ class Build(unittest.TestCase):
         for have in (['k1', 'k2'], ['k1', 'k2', 'k3', 'k4'], ['k1', 'k2', 'kX']):
             with self.assertRaises(pa.Error) as c: check(have)
             self.assertIn('ooz Oodle decoder (/w/unoodle, DM_OODLE_OOZ)', str(c.exception)); self.assertIn('its output is not used', str(c.exception))
+
+    def test_termux_decoder_table(self):
+        self.assertNotIn('01004A4010FEA000', pb.PC_DECODE)
+        self.assertTrue(pb.PC_DECODE['01001F5010DFA000'])
+
+    def test_shared_storage_publish(self):
+        spec = importlib.util.spec_from_file_location(
+            'pack_android', REPO / 'scripts' / 'pack_android.py')
+        pa = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(pa)
+        for fail in (False, True):
+            with self.subTest(fail=fail), tempfile.TemporaryDirectory() as d:
+                src, dst = Path(d, 'source'), Path(d, 'dest')
+                (src / 'nested').mkdir(parents=True)
+                (src / 'nested' / 'shader.bin').write_bytes(b'shader')
+                with patch.object(pa.sys, 'platform', 'android'), patch.object(
+                    Path, 'rename', side_effect=OSError(errno.EPERM, 'rename refused')
+                ):
+                    if fail:
+                        def broken(a, b):
+                            Path(b).write_bytes(b'partial')
+                            raise OSError(errno.ENOSPC, 'disk full')
+                        with patch.object(pa.shutil, 'copyfile', side_effect=broken):
+                            with self.assertRaises(OSError):
+                                pa.publish_shader_package(src, dst)
+                        self.assertFalse(dst.exists())
+                        self.assertTrue(src.exists())
+                    else:
+                        pa.publish_shader_package(src, dst)
+                        self.assertEqual(
+                            (dst / 'nested' / 'shader.bin').read_bytes(), b'shader')
+                        self.assertFalse(src.exists())
+
+    def test_termux_xlate_guard(self):
+        spec = importlib.util.spec_from_file_location(
+            'pack_android', REPO / 'scripts' / 'pack_android.py')
+        pa = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(pa)
+        with tempfile.TemporaryDirectory() as d, patch.object(pa, 'REPO', Path(d)):
+            with patch.dict(os.environ, {}, clear=True):
+                with patch.object(pa.sys, 'platform', 'android'):
+                    with patch.object(pa.sys, 'prefix', '/data/data/com.termux/files/usr'):
+                        with self.assertRaises(pa.Error):
+                            pa.peanuts_env('shaders')
+                        self.assertEqual(pa.peanuts_env('split'), {'DM_SPLIT_DIRECT': '1'})
+                        with patch.dict(os.environ, {'XLATE': '/private/translator.so'}):
+                            pa.peanuts_env('shaders')
+                    with patch.object(pa.sys, 'prefix', '/other/android'):
+                        pa.peanuts_env('shaders')
+                with patch.object(pa.sys, 'platform', 'linux'):
+                    pa.peanuts_env('shaders')
 
     def test_nup_folder(self):
         Plan = namedtuple('Plan', 'name app version')

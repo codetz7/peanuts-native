@@ -109,7 +109,8 @@ def peanuts_env(step):
     """step 'split': DM_SPLIT_DIRECT=1 (the targeted split reads a file's recorded containers only); 'shaders': DMSH_VK_ZSTD_LEVEL=6 (the phone's level)"""
     kw = dict(DM_SPLIT_DIRECT='1') if step == 'split' else dict(DMSH_VK_ZSTD_LEVEL='6')
     # PEANUTS: a desktop checkout can build the locked translator. The phone has its own native one.
-    if step == 'shaders' and sys.platform == 'android':
+    # PEANUTS(upstream-candidate): native Termux only
+    if step == 'shaders' and sys.platform == 'android' and 'com.termux' in sys.prefix:
         if not os.environ.get('XLATE'):
             raise Error('Android shader translation requires a compatible native libdmsh_xlate.so; set XLATE to its path and SPIRV_VAL to the native validator.')
     helper = REPO / 'peanuts/scripts'
@@ -1046,6 +1047,33 @@ def collected_nros(work):
     return d if (d / 'nro.tsv').is_file() and (Path(work) / 'android-nro.key').is_file() else None
 
 
+# PEANUTS(upstream-candidate) begin
+def publish_shader_package(source, pkg):
+    """Publish a validated shader package, with Android shared-storage fallback."""
+    if pkg.exists():
+        shutil.rmtree(pkg)
+    try:
+        source.rename(pkg)
+    except OSError as e:
+        if sys.platform != 'android' or e.errno not in (errno.EPERM, errno.EACCES):
+            raise
+        # Android shared storage can refuse directory renames.
+        print('shaders: directory rename refused; copying the validated package', flush=True)
+        try:
+            pkg.mkdir()
+            for root, dirs, files in os.walk(source):
+                dest = pkg / Path(root).relative_to(source)
+                for name in dirs:
+                    (dest / name).mkdir(exist_ok=True)
+                for name in files:
+                    shutil.copyfile(Path(root) / name, dest / name)
+        except BaseException:
+            shutil.rmtree(pkg, ignore_errors=True)
+            raise
+        shutil.rmtree(source)
+# PEANUTS(upstream-candidate) end
+
+
 def split_shaders(a, g, vdir, pkg, parts=None, aoc=(), nros=None):   # parts: the version's (romfs, exefs) when they are not vdir's own (pack_dump.version_part); aoc: add-on RomFS roots to split too; nros: collected_nros
     """The Switch shader package from the dump, as the phone's split step makes it (the version's romfs and main, android/app PackService "split"): shader_split.py into
     <pkg> (written beside it, then renamed, so a stopped split leaves no half package). Its tables go beside the package. The library is the profile's (its shader_map.tsv
@@ -1081,28 +1109,7 @@ def split_shaders(a, g, vdir, pkg, parts=None, aoc=(), nros=None):   # parts: th
         for f in ('shader_map.tsv', 'shader_facts.tsv', 'shader_pairs.tsv'):
             if (g.dir / f).is_file() and table_lines(g.dir / f) != table_lines(tmp / f):   # the comment lines name the game and the split's wording at the time
                 print(f'shaders: the dump\'s {f} differs from the profile\'s ({len(have - want)} shaders more); the library is the profile\'s, its shaders found in the package by key')
-    if pkg.exists():
-        shutil.rmtree(pkg)
-    try:
-        (tmp / 'pkg').rename(pkg)
-    except OSError as e:
-        if sys.platform != 'android' or e.errno not in (errno.EPERM, errno.EACCES):
-            raise
-        # Android shared storage can refuse directory renames.
-        print('shaders: directory rename refused; copying the validated package', flush=True)
-        try:
-            source = tmp / 'pkg'
-            pkg.mkdir()
-            for root, dirs, files in os.walk(source):
-                dest = pkg / Path(root).relative_to(source)
-                for name in dirs:
-                    (dest / name).mkdir(exist_ok=True)
-                for name in files:
-                    shutil.copyfile(Path(root) / name, dest / name)
-        except BaseException:
-            shutil.rmtree(pkg, ignore_errors=True)
-            raise
-        shutil.rmtree(tmp / 'pkg')
+    publish_shader_package(tmp / 'pkg', pkg)  # PEANUTS(upstream-candidate)
     absent = sorted(want - have) if (g.dir / 'shader_map.tsv').is_file() else []   # the keys only another registered build has (shader_optional.tsv): listed for a library build to leave out
     if absent:
         (pkg / '_absent.tsv').write_text(''.join(k + '\n' for k in absent))
