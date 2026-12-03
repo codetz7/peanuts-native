@@ -40,7 +40,7 @@ jobs:
         run: python3 peanuts/scripts/games_catalog.py
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
@@ -58,17 +58,16 @@ jobs:
         if: inputs.engine == 'native'
         uses: android-actions/setup-android@v3
         with:
-          ndk-version: '27.2.12479018'
-          build-tools-version: '35.0.0'
           packages: |
             platform-tools
             platforms;android-35
+            build-tools;35.0.0
+            ndk;27.2.12479018
 
       - name: Build on-device packer stage
         if: inputs.engine == 'native'
-        env:
-          ANDROID_NDK_HOME: ${{ env.ANDROID_NDK_ROOT }}
         run: |
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.2.12479018"
           zsh android/ondevice/build.sh "$RUNNER_TEMP/ondevice-work" all
           echo "NX_PACK_STAGE=$RUNNER_TEMP/ondevice-work/stage" >> "$GITHUB_ENV"
 
