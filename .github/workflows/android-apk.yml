@@ -66,6 +66,9 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon assembleDebug \
+            -PnxGames=010035F022078000 \
+            -PnxApp=sparking \
+            -PnxGenericHost=false \
             -PnxPackStage="$RUNNER_TEMP/nxnative/stage"
 
       - name: Upload APK
