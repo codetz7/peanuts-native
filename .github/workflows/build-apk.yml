@@ -75,7 +75,8 @@ jobs:
         if: inputs.engine == 'native'
         run: |
           export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.2.12479018"
-          zsh android/ondevice/build.sh "$RUNNER_TEMP/ondevice-work" all
+          export MSBuildEnableWorkloadResolver=false
+          zsh peanuts/scripts/ondevice-stage.sh "$RUNNER_TEMP/ondevice-work" all
           echo "NX_PACK_STAGE=$RUNNER_TEMP/ondevice-work/stage" >> "$GITHUB_ENV"
 
       - name: Build APK
