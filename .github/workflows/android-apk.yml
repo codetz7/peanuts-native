@@ -57,6 +57,10 @@ jobs:
         run: |
           zsh android/ondevice/build.sh "$RUNNER_TEMP/nxnative" all
 
+      - name: Build Peanuts pack worker
+        run: |
+          sh dm/peanuts/pack_worker/build.sh "$RUNNER_TEMP/nxnative/stage" "$RUNNER_TEMP/nxnative/py/prefix/include/python3.14"
+
       - name: Build APK
         working-directory: android/app
         run: |
