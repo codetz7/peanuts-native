@@ -66,15 +66,15 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon assembleDebug \
-            -PnxGames=010035F022078000 \
-            -PnxApp=sparking \
+            -PnxGames=0100F2200C984000 \
+            -PnxApp=mk11 \
             -PnxGenericHost=false \
             -PnxPackStage="$RUNNER_TEMP/nxnative/stage"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: peanuts-native-android-011
+          name: peanuts-native-mk11
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14

@@ -1,0 +1,14 @@
+# MORTAL KOMBAT 11
+title_id	0100F2200C984000
+program_id	0100F2200C984000
+name	Mortal Kombat 11
+build	v1703936	1.0.0	main=4f7ab1a3eefc7eb20413936e8e37c2e9	subsdk0=5a7ada8dd7447c10aa244944f64d0aff	sdk=d145f1048fc57e03685da0441d823ce4
+package	v1703936
+shader_versions	v1703936
+modules	main subsdk0 sdk
+mem_reserve	0x100000000
+mem_alias	0x10000000
+mem_stack	0x10000000
+app_pool	0xCD500000
+sys_resource	0x0
+pad_layout	full
